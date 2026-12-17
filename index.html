@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HER DANCE — Production Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080606;
+    --panel: #110d0d;
+    --panel-2: #171111;
+    --border: #2a1d1d;
+    --red: #b31217;
+    --red-glow: #ff2a2a;
+    --gold: #c9a227;
+    --gold-dim: #7a621c;
+    --bone: #ded7c8;
+    --muted: #8a7f78;
+    --done: #5a705c;
+    --font-display: 'Cinzel', serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(179,18,23,0.16), transparent 55%),
+      radial-gradient(circle at 85% 85%, rgba(201,162,39,0.06), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    color: var(--bone);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* Flickering lamp top border */
+  .lamp-line {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--red), var(--gold), transparent);
+    box-shadow: 0 0 18px rgba(201,162,39,0.45);
+    animation: flicker 6s infinite;
+  }
+  @keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 0.9; }
+    20%, 24%, 55% { opacity: 0.25; }
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8,6,6,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px 14px;
+  }
+
+  .header-top {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    letter-spacing: 0.18em;
+    color: var(--bone);
+    text-shadow: 0 0 22px rgba(179,18,23,0.45);
+    line-height: 1;
+  }
+  .brand h1 span {
+    color: var(--red);
+  }
+  .brand p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  .overall-box {
+    min-width: 240px;
+    flex: 1 1 240px;
+    max-width: 340px;
+  }
+  .overall-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .overall-label strong {
+    color: var(--gold);
+  }
+  .bar-track {
+    height: 9px;
+    background: #1b1313;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    box-shadow: 0 0 10px rgba(201,162,39,0.4);
+    transition: width 0.35s ease;
+  }
+
+  .controls-bar {
+    max-width: 1180px;
+    margin: 14px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  input.search, select.filter, button.btn {
+    background: var(--panel-2);
+    color: var(--bone);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input.search {
+    flex: 1 1 200px;
+    min-width: 160px;
+  }
+  input.search:focus, select.filter:focus {
+    border-color: var(--gold-dim);
+  }
+  button.btn {
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  button.btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  button.btn.primary {
+    background: linear-gradient(180deg, #7f0d11, #56080b);
+    border-color: #a81c21;
+    color: #fff;
+  }
+  button.btn.primary:hover {
+    border-color: var(--gold);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(179,18,23,0.45);
+  }
+
+  /* Sync drawer/modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel);
+    border: 1px solid var(--gold-dim);
+    box-shadow: 0 0 40px rgba(0,0,0,0.9), 0 0 25px rgba(179,18,23,0.2);
+    border-radius: 10px;
+    max-width: 560px;
+    width: 100%;
+    padding: 22px;
+  }
+  .modal h2 {
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .modal p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .modal .row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modal input[type="text"] {
+    flex: 1;
+    background: #0c0909;
+    border: 1px solid var(--border);
+    color: var(--bone);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+  }
+  .modal .status {
+    font-size: 0.8rem;
+    color: var(--gold);
+    min-height: 1.2em;
+    margin-top: 6px;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 26px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, #171010, #110c0c);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header:hover {
+    background: linear-gradient(180deg, #1d1414, #140e0e);
+  }
+  .section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .section-glyph {
+    font-size: 1.2rem;
+    color: var(--red);
+    filter: drop-shadow(0 0 6px rgba(179,18,23,0.5));
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    letter-spacing: 0.09em;
+    color: var(--bone);
+  }
+  .section-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-left: 6px;
+  }
+  .section-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .section-progress .mini-track {
+    width: 80px;
+    height: 6px;
+    background: #1b1313;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .section-progress .mini-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+  }
+  .section-count {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+    text-align: right;
+  }
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+  }
+  .section.collapsed .chevron { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+
+  .section-body {
+    padding: 14px 18px 18px;
+  }
+
+  .subgroup {
+    margin-bottom: 16px;
+  }
+  .subgroup:last-child { margin-bottom: 0; }
+
+  .subgroup-title {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed rgba(201,162,39,0.22);
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .item:hover {
+    background: rgba(255,255,255,0.025);
+  }
+  .item input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin-top: 2px;
+    border: 1.5px solid #5a4646;
+    border-radius: 4px;
+    background: #0d0909;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.18s;
+  }
+  .item input[type="checkbox"]:checked {
+    background: var(--red);
+    border-color: var(--red-glow);
+    box-shadow: 0 0 10px rgba(179,18,23,0.55);
+  }
+  .item input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: -2px 0 0 2px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .item-text {
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--bone);
+  }
+  .item.done .item-text {
+    color: #6f6862;
+    text-decoration: line-through;
+    text-decoration-color: rgba(179,18,23,0.65);
+  }
+  .tag {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: #130d0d;
+    white-space: nowrap;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag.script { color: #9cc5a1; border-color: #2e4632; }
+  .tag.studio { color: #d4b15b; border-color: #5a4515; }
+  .tag.art { color: #d48c8c; border-color: #5b2424; }
+  .tag.fix { color: #e06c6c; border-color: #7a1f1f; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.92rem;
+    padding: 30px 20px;
+    opacity: 0.75;
+  }
+
+  @media (max-width: 640px) {
+    .section-sub { display: none; }
+    .section-progress .mini-track { width: 48px; }
+    header { padding: 14px 14px 10px; }
+    main { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lamp-line"></div>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>HER <span>DANCE</span></h1>
+      <p>Chapter I: The Kolo — Production Checklist</p>
+    </div>
+
+    <div class="overall-box">
+      <div class="overall-label">
+        <span>Overall Completion</span>
+        <strong id="overallPct">0%</strong>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="overallFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <input class="search" id="searchInput" type="text" placeholder="Search tasks... (e.g. keys, carry, doors, Mira)" />
+    <select class="filter" id="filterSelect">
+      <option value="all">All Tasks</option>
+      <option value="todo">Incomplete Only</option>
+      <option value="done">Completed Only</option>
+    </select>
+    <button class="btn" id="btnExpand">Collapse All</button>
+    <button class="btn primary" id="btnSync">Sync / Share</button>
+  </div>
+</header>
+
+<main id="checklistRoot"></main>
+
+<footer>
+  “Those who see her dance…” · Mira of Zvezdara · Blood, Gold &amp; Ash
+</footer>
+
+<!-- Sync Modal -->
+<div class="modal-backdrop" id="syncModal">
+  <div class="modal">
+    <h2>SYNC &amp; SHARE PROGRESS</h2>
+    <p>Share your checklist state with your friend via a link, JSON export, or a free Live Room ID.</p>
+
+    <div class="row">
+      <button class="btn" id="btnCopyLink" style="flex:1">Copy Shareable Link</button>
+      <button class="btn" id="btnExportJson" style="flex:1">Download JSON</button>
+    </div>
+
+    <div class="row">
+      <input type="text" id="liveRoomInput" placeholder="Live Room ID (leave blank to create)" />
+      <button class="btn primary" id="btnLiveConnect">Connect / Create</button>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="btnPullCloud" style="flex:1">Pull From Cloud</button>
+      <button class="btn" id="btnPushCloud" style="flex:1">Push To Cloud</button>
+      <button class="btn" id="btnReset" style="flex:1; border-color:#5b2424; color:#d48c8c">Reset All</button>
+    </div>
+
+    <div class="status" id="syncStatus">Local auto-save active.</div>
+    <div style="margin-top:14px; text-align:right;">
+      <button class="btn" id="btnCloseModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   HER DANCE — MASTER CHECKLIST DATA
+   ============================================================ */
+const CHECKLIST_DATA = [
+  {
+    id: "sec-setup",
+    glyph: "✦",
+    title: "I. PROJECT, BRANDING &amp; CLEANUP",
+    subtitle: "Title, repository, workspace cleanup &amp; map reset",
+    groups: [
+      {
+        name: "Branding &amp; Repository",
+        items: [
+          { id: "brand-1", text: "Game title locked as <strong>HER DANCE</strong> (Chapter 1: The Kolo).", tag: "core" },
+          { id: "brand-2", text: "Tagline written on intro wall: <em>“Those who see her dance…”</em> + finger scratches.", tag: "studio" },
+          { id: "brand-3", text: "GitHub repo created + GitHub Pages hosted for this checklist with custom domain.", tag: "web" },
+          { id: "brand-4", text: "Thumbnail art direction locked: photorealistic, Mira at window/wardrobe, Serbian dress, NO straw hat, dark top space for title.", tag: "art" },
+          { id: "brand-5", text: "Roblox game page description + headphones warning implemented.", tag: "studio" }
+        ]
+      },
+      {
+        name: "Workspace Cleanup (URGENT)",
+        items: [
+          { id: "clean-1", text: "<strong>Delete the 190 tiny offset rooms</strong> — they break pacing, pathfinding, and door rules.", tag: "fix" },
+          { id: "clean-2", text: "Rebuild / keep ONLY the 8 core rooms at the <code>(5000, 0, 5000)</code> offset so it never touches your friend's map.", tag: "studio" },
+          { id: "clean-3", text: "Keep rooms large &amp; readable (no maze layout). Multiple drawers live inside big rooms instead of spreading across tiny rooms.", tag: "studio" },
+          { id: "clean-4", text: "Set SpawnLocation inside Entry Hallway so Playtest spawns inside the map, not in the sky.", tag: "studio" },
+          { id: "clean-5", text: "Remove leftover test platforms, floating text boxes, and old broken high-poly imports from Workspace.", tag: "fix" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-lore",
+    glyph: "🕯",
+    title: "II. LORE, STORY &amp; AUDIO IDENTITY",
+    subtitle: "Mira of Zvezdara, the 12 slides &amp; Computer Room logs",
+    groups: [
+      {
+        name: "Story of Mira",
+        items: [
+          { id: "lore-1", text: "1800s Serbian village of Zvezdara established; Mira is the finest dancer of the annual Kolo festival.", tag: "core" },
+          { id: "lore-2", text: "Forbidden love with a man from a rival village (kept unnamed); secret meetings under the yellow streetlamp.", tag: "core" },
+          { id: "lore-3", text: "Escape plan at the 3rd turn of the Kolo — betrayed by her father &amp; stopped by the 3 village elders.", tag: "core" },
+          { id: "lore-4", text: "3 elders lock the ritual chain with 3 iron keys → curse: “Dance, Mira. Dance until the village is dust.”", tag: "core" },
+          { id: "lore-5", text: "Centuries pass; her spirit refuses to move on → hair turns long, stringy grey-black; limbs elongate; dress rots.", tag: "core" },
+          { id: "lore-6", text: "12-slide written narrative sequence completed (text-only prompts so AI doesn't scramble the story).", tag: "art" }
+        ]
+      },
+      {
+        name: "In-Game Lore Delivery",
+        items: [
+          { id: "lore-7", text: "Replace drawer ‘tips’ with a dusty <strong>Computer Room Terminal</strong> that opens a UI when interacted with.", tag: "script" },
+          { id: "lore-8", text: "Write 5 terminal logs covering: Mira the girl, the rival man, the elders' curse, the 3 keys, and the warning to run.", tag: "script" },
+          { id: "lore-9", text: "Layered voice design for Mira: two takes pitched slightly apart, 0.5s off-sync for “Dance with me”.", tag: "art" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-entity",
+    glyph: "🩰",
+    title: "III. MIRA — MODEL, RIG, AI &amp; DETECTION",
+    subtitle: "8'4\" Serbian entity, 3-lap hiding, curse meter &amp; endgame camping",
+    groups: [
+      {
+        name: "Model &amp; Visual Design",
+        items: [
+          { id: "ent-1", text: "Meshy AI model generated, remeshed to 10,000 polys (Roblox-safe), rigged to humanoid skeleton.", tag: "art" },
+          { id: "ent-2", text: "Model imported into Studio; textures/colors working (dark Serbian folk dress, gold/tarnished coin details, pale face).", tag: "art" },
+          { id: "ent-3", text: "Design rule enforced: <strong>NO white dress, NO straw hat</strong> (avoid Hachishakusama copy); traditional Serbian <em>narodna nošnja</em> in blood-red &amp; black.", tag: "core" },
+          { id: "ent-4", text: "Scale locked to ~8.5 studs tall (8'4\") so she towers over players; ceilings 14 studs &amp; doorways 6×10 studs to fit her.", tag: "studio" },
+          { id: "ent-5", text: "Elongate arms unnaturally (Blender bone scale or rig adjust) + stringy hair covering eyes/face.", tag: "art" },
+          { id: "ent-6", text: "Remove/disable any GLB scale-animation root track so she doesn't blow up to giant size during playtest.", tag: "fix" }
+        ]
+      },
+      {
+        name: "Animations",
+        items: [
+          { id: "ent-7", text: "Standing still / intro sway + coin jingle audio cue.", tag: "art" },
+          { id: "ent-8", text: "Creepy Kolo dance (stiff tapping circle movement, head rolling).", tag: "art" },
+          { id: "ent-9", text: "Walking patrol (slow, dragging steps, arms hanging below knees).", tag: "art" },
+          { id: "ent-10", text: "Running / chasing (leaning forward, wild pendulum arms, fast slapping feet).", tag: "art" },
+          { id: "ent-11", text: "Face-up-close window jumpscare + echoing distant child giggle.", tag: "art" },
+          { id: "ent-12", text: "Grab / break-in animation for lap-3 hiding spot discovery (1.5–3s escape window for player).", tag: "script" }
+        ]
+      },
+      {
+        name: "AI Patrol, Detection &amp; Endgame",
+        items: [
+          { id: "ent-13", text: "Heat map patrol centered on the <strong>Center Crossroads Hub</strong> + room checks.", tag: "script" },
+          { id: "ent-14", text: "Audio cue system: humming the Kolo + jingling coin jewelry volume scales with proximity.", tag: "script" },
+          { id: "ent-15", text: "4 detection channels ONLY: Line of sight, Noise (drawers/run), Curse Meter full, Ritual patrol route. No smell/wallhacks.", tag: "script" },
+          { id: "ent-16", text: "Fair chase: loses player briefly around corners, clips railings / falls down stairs, reacquires after a beat.", tag: "script" },
+          { id: "ent-17", text: "<strong>3-Lap Hiding Detection:</strong> Lap 1 “I can hear your heart” → Lap 2 “You’re warm” (relocate window) → Lap 3 “There you are” (breaks spot).", tag: "script" },
+          { id: "ent-18", text: "Endgame Shift: once all 3 keys are found, Mira permanently camps the Center Crossroads Hub, forcing the final sprint.", tag: "script" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-map",
+    glyph: "🏚",
+    title: "IV. MAP, ROOMS, HIDING SPOTS &amp; EXTERIOR",
+    subtitle: "8 core rooms, 7 sightline hiding spots, L-corridor &amp; cobblestone street",
+    groups: [
+      {
+        name: "Exterior &amp; Atmosphere",
+        items: [
+          { id: "map-1", text: "Cobblestone street + single yellow streetlamp (main light source) + boxy rusted 1980s car + trash bins + bench.", tag: "studio" },
+          { id: "map-2", text: "Subtle Serbian details: faded Cyrillic street sign + small wall shrine near entrance (keep restrained, 2 details only).", tag: "studio" },
+          { id: "map-3", text: "4-story brutalist concrete building facade with stained walls, broken plaster, and 1 specific 4th-floor window facing the lamp.", tag: "studio" },
+          { id: "map-4", text: "Lighting: ClockTime 0 (midnight), Brightness 0.2, dark blue-grey fog, Atmosphere density 0.4, everything outside lamp near-black.", tag: "studio" }
+        ]
+      },
+      {
+        name: "8 Core Interior Rooms",
+        items: [
+          { id: "map-5", text: "<strong>Entry Hallway</strong> — front exit door, intro wall text, loop connection, starting flashlight drawer.", tag: "studio" },
+          { id: "map-6", text: "<strong>Living Room</strong> — window looking at streetlamp, radio with static, sofa, coffee table, lore notes.", tag: "studio" },
+          { id: "map-7", text: "<strong>Kitchen</strong> — counters/drawers, kitchen island, loop door back to hallway.", tag: "studio" },
+          { id: "map-8", text: "<strong>Bedroom</strong> — bed, slatted wardrobe, nightstand/dressers.", tag: "studio" },
+          { id: "map-9", text: "<strong>Bathroom</strong> — bathtub + curtain, sink, cracked mirror (dead-end risk).", tag: "studio" },
+          { id: "map-10", text: "<strong>Computer Room</strong> — replaces tiny utility closet; desks, monitors, terminal with lore.", tag: "studio" },
+          { id: "map-11", text: "<strong>Center Crossroads Hub (30×30)</strong> — Mira's main patrol &amp; endgame camp spot.", tag: "studio" },
+          { id: "map-12", text: "<strong>L-Shaped Final Run Corridor (~80–100 studs)</strong> — long sprint hallway leading to the disguised portal.", tag: "studio" }
+        ]
+      },
+      {
+        name: "The 7 Sightline Hiding Spots",
+        items: [
+          { id: "hide-1", text: "Under Bed (Bedroom) — sees feet only; safe but blind to her position.", tag: "script" },
+          { id: "hide-2", text: "Slatted Wardrobe (Bedroom) — best view through slats, fills Curse Meter fastest.", tag: "script" },
+          { id: "hide-3", text: "Behind Sofa Curtain (Living Room) — silhouette only; she may notice.", tag: "script" },
+          { id: "hide-4", text: "Under Coffee Table (Living Room) — totally blind, risky.", tag: "script" },
+          { id: "hide-5", text: "Behind Cracked Kitchen Door (Kitchen) — peephole view, high curse gain.", tag: "script" },
+          { id: "hide-6", text: "Inside Bathtub behind Curtain (Bathroom) — claustrophobic, one exit.", tag: "script" },
+          { id: "hide-7", text: "Behind Toppled Bookshelf (Closet/Kitchen corner) — audio only, cannot see her at all.", tag: "script" }
+        ]
+      },
+      {
+        name: "Chase Obstacles in Final Run",
+        items: [
+          { id: "map-13", text: "Knocked-over chair in corridor + creaking floorboard + debris pile to jump.", tag: "studio" },
+          { id: "map-14", text: "Burst doors she smashes inward during chase + bent railing she clips + stuck door player shoulders through.", tag: "script" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-loot",
+    glyph: "🗝",
+    title: "V. DRAWERS, KEY MATH, LOOT TABLE &amp; SCREAMER",
+    subtitle: "50+ shared drawers, 3 keys, batteries, bandages &amp; cursed doll",
+    groups: [
+      {
+        name: "Drawer Rules &amp; Deck Math",
+        items: [
+          { id: "loot-1", text: "50+ drawers (minimum 50; increase only inside large rooms, never tiny maze rooms).", tag: "script" },
+          { id: "loot-2", text: "Shared server-wide state: once opened, empty for everyone; plays loud creak; disables prompt.", tag: "script" },
+          { id: "loot-3", text: "Key chance formula: <code>(KeysRemaining / DrawersRemaining) * 100</code> (starts 6% at 3/50, reaches 100% at 3/3).", tag: "script" },
+          { id: "loot-4", text: "3 Keys total to unlock Exit Door; proximity bonus removed for simplicity.", tag: "script" }
+        ]
+      },
+      {
+        name: "Loot Table (1–100 Roll)",
+        items: [
+          { id: "loot-5", text: "<strong>1–50:</strong> Coins (200–300 coins per drawer).", tag: "script" },
+          { id: "loot-6", text: "<strong>51–75:</strong> Battery Pack (+25% flashlight recharge).", tag: "script" },
+          { id: "loot-7", text: "<strong>76–87:</strong> Bandage (revives downed player once).", tag: "script" },
+          { id: "loot-8", text: "<strong>88–97:</strong> Empty drawer.", tag: "script" },
+          { id: "loot-9", text: "<strong>98–100 (3%):</strong> Screamer Doll — screams at max volume, alerts Mira, bites for 25 HP (10%).", tag: "script" }
+        ]
+      },
+      {
+        name: "Guaranteed Special Drawers &amp; Flashlight",
+        items: [
+          { id: "loot-10", text: "Entry Hallway TV Stand drawer spawns exact count of players Flashlights at 50% battery.", tag: "script" },
+          { id: "loot-11", text: "Closet drawer guarantees 1 Bandage.", tag: "script" },
+          { id: "loot-12", text: "Flashlight battery drains over 5 minutes (1% every 3 seconds), flickers at 20% and 5%, dead at 0%.", tag: "script" },
+          { id: "loot-13", text: "Red-Thread Sack (5 Gems): stuff Screamer Doll to muffle scream &amp; avoid bite; taking it out later bites 25 HP &amp; screams as decoy.", tag: "script" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-health",
+    glyph: "🩸",
+    title: "VI. HEALTH, CARRY, BETRAYAL &amp; WASTED SCREEN",
+    subtitle: "250 HP, -30% per hit, bandage dead-weight, LET ME GO &amp; revive",
+    groups: [
+      {
+        name: "Health &amp; Speed Tiers",
+        items: [
+          { id: "hp-1", text: "Player Max HP = 250; Mira hit deals 125 damage (50%).", tag: "script" },
+          { id: "hp-2", text: "Flat speed debuff: <strong>-30% per hit</strong> (stacks); <strong>-20% while carrying</strong> a friend.", tag: "script" },
+          { id: "hp-3", text: "Downed State at 0 HP: can only crawl (speed 2); downed player moans so Mira can hear.", tag: "script" }
+        ]
+      },
+      {
+        name: "Bandage &amp; Carry Loop",
+        items: [
+          { id: "hp-4", text: "1st Bandage heals downed player to 125 HP (50%) and removes 1 speed debuff stack.", tag: "script" },
+          { id: "hp-5", text: "After bandage: player is in <strong>Weak / Dead Weight</strong> state — cannot move or interact; must be carried.", tag: "script" },
+          { id: "hp-6", text: "2nd Bandage denied with message: <em>“Bandage has no use anymore, wait for player to heal/carry.”</em>", tag: "script" },
+          { id: "hp-7", text: "Carried player regenerates +5 HP/sec (~25s to 250 HP); once full, can walk/run again.", tag: "script" },
+          { id: "hp-8", text: "Carrier cannot use items while carrying; Mira targets the carrier.", tag: "script" }
+        ]
+      },
+      {
+        name: "The Betrayal (“LET ME GO”)",
+        items: [
+          { id: "hp-9", text: "Drop button ONLY appears when Mira is actively chasing; cannot calmly stuff friend in a wardrobe.", tag: "script" },
+          { id: "hp-10", text: "Cinematic beat: heavy breathing → total silence → friend falls back in slow-mo → custom <strong>CLAP</strong> → real-time snap.", tag: "script" },
+          { id: "hp-11", text: "Headstart = Mira redirects to downed player for 1–2 seconds (not a speed boost).", tag: "script" },
+          { id: "hp-12", text: "Limit: <strong>2 betrayals per player per chapter</strong>; private counter on betrayer's screen (1/2, 2/2) hidden until first use.", tag: "script" },
+          { id: "hp-13", text: "Dropped player below 50% heal cannot crawl; above 50% can crawl to a nearby hiding spot.", tag: "script" },
+          { id: "hp-14", text: "Drop location is the moral choice (near cover vs open hallway). Carried player has a 'LET ME GO' key trigger (no confirm).", tag: "script" },
+          { id: "hp-15", text: "Everyone in line of sight replicates the slow-mo/camera event locally (not a private cutscene).", tag: "script" }
+        ]
+      },
+      {
+        name: "Death, Wasted Screen &amp; Portal",
+        items: [
+          { id: "hp-16", text: "Kill frame → avatar falls → 1.5–3s silence/fade (no prompt) → then quiet Robux revive offer (house phase only).", tag: "script" },
+          { id: "hp-17", text: "Spectate mode: dead players watch in 3rd person and can see Mira's real position (call out to friends).", tag: "script" },
+          { id: "hp-18", text: "First player to reach portal teleports everyone out (alive &amp; dead). No waiting mechanic.", tag: "script" },
+          { id: "hp-19", text: "Dead players saved physically by portal earn NO chapter rewards unless revived.", tag: "script" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-doors",
+    glyph: "🚪",
+    title: "VII. DOORS, LOCKS &amp; ANGRY MODE",
+    subtitle: "4 normal doors, 3 shared locks, 10-door counter &amp; door breaking",
+    groups: [
+      {
+        name: "Door Interaction",
+        items: [
+          { id: "door-1", text: "4 normal apartment doors fitted with ProximityPrompt / open-close tween.", tag: "script" },
+          { id: "door-2", text: "Mira takes 1.5 seconds to open a closed door (gives player a headstart); players can close doors behind her.", tag: "script" },
+          { id: "door-3", text: "Exit Door cannot be locked.", tag: "script" }
+        ]
+      },
+      {
+        name: "Heavy Brass Lock &amp; Angry Mode",
+        items: [
+          { id: "door-4", text: "Heavy Brass Lock item: locks any normal door; team shares <strong>3 total uses per run</strong>.", tag: "script" },
+          { id: "door-5", text: "When locked, Mira bangs 3 seconds, says <em>“I know you're in there…”</em>, and leaves.", tag: "script" },
+          { id: "door-6", text: "<strong>Angry Mode trigger:</strong> 3rd Lock used OR she is forced to open 10 doors total.", tag: "script" },
+          { id: "door-7", text: "Angry Mode: she screams <em>“I'M TIRED OF THESE DOORS!”</em> and permanently breaks ALL doors instantly for the rest of the run.", tag: "script" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-lobby",
+    glyph: "🪙",
+    title: "VIII. LOBBY, ECONOMY &amp; SHOP",
+    subtitle: "4 ready circles, warm orange shop room, coins → gems &amp; items",
+    groups: [
+      {
+        name: "Lobby &amp; Ready-Up",
+        items: [
+          { id: "lob-1", text: "Small dark haunted house lobby (friend's build) + 4 chalk/red-string ready-up circles in center.", tag: "studio" },
+          { id: "lob-2", text: "When all players stand in circles → lights cut out → intro cutscene triggers.", tag: "script" },
+          { id: "lob-3", text: "Warm, cozy orange-lit Shop Room behind lobby wall with table, rocking chair, and props.", tag: "studio" }
+        ]
+      },
+      {
+        name: "Currency &amp; Shop Prices",
+        items: [
+          { id: "lob-4", text: "Economy: 1,000 Coins = 1 Gem; escaping through portal grants +1 Gem survival bonus.", tag: "script" },
+          { id: "lob-5", text: "Battery Pack — 2 Gems (starts match in inventory).", tag: "script" },
+          { id: "lob-6", text: "Bandage — 3 Gems (starts match in inventory).", tag: "script" },
+          { id: "lob-7", text: "Heavy Brass Lock — 3 Gems (adds to team lock uses).", tag: "script" },
+          { id: "lob-8", text: "Red-Thread Sack — 5 Gems (silences 1 Screamer Doll).", tag: "script" },
+          { id: "lob-9", text: "Persistent DataStore saving for Coins, Gems, and chapter completion.", tag: "script" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "sec-intro",
+    glyph: "🎬",
+    title: "IX. INTRO CUTSCENE, FINALE &amp; POLISH",
+    subtitle: "Window scare, chapter title, L-corridor RUN, audio &amp; UI",
+    groups: [
+      {
+        name: "Intro Cutscene &amp; Curse Meter",
+        items: [
+          { id: "cut-1", text: "Player walks apartment in cutscene → wall text + scratches → radio static stops.", tag: "script" },
+          { id: "cut-2", text: "Window view: yellow streetlamp → Mira dances 20–30s (uncanny arms/face glimpses, no lingering).", tag: "script" },
+          { id: "cut-3", text: "She looks up, runs to building entrance → Chapter Title: <strong>Chapter 1 — The Kolo</strong>.", tag: "script" },
+          { id: "cut-4", text: "Fake calm → her face slams into window + echoing distant child giggle.", tag: "script" },
+          { id: "cut-5", text: "Curse Meter UI: fills ONLY when she is in player sightline (hiding does NOT fill meter; peeking does).", tag: "script" },
+          { id: "cut-6", text: "Full curse meter draws Mira directly to player's room.", tag: "script" }
+        ]
+      },
+      {
+        name: "Finale &amp; Chase Audio",
+        items: [
+          { id: "fin-1", text: "Exit door unlocks with 3 keys → Mira screams: <em>“WHY DID YOU LEAVE ME?”</em>", tag: "script" },
+          { id: "fin-2", text: "“RUN.” beat + high-paced chase audio down the L-shaped stairwell/corridor.", tag: "script" },
+          { id: "fin-3", text: "Custom CLAP SFX made by you: hand clap pitched down 2–3 semitones + sharp transient + short whoosh (<1s, NO JJK copyright).", tag: "art" },
+          { id: "fin-4", text: "Jumpscare cooldown discipline (20–45s per player) so the chase—not spam scares—carries tension.", tag: "script" }
+        ]
+      },
+      {
+        name: "UI, Testing &amp; Security",
+        items: [
+          { id: "pol-1", text: "HUD: 250 HP bar, Keys 0/3, Coins/Gems, Inventory (Bandage/Battery/Lock/Sack), Flashlight battery %.", tag: "script" },
+          { id: "pol-2", text: "Server-authoritative loot &amp; anti-cheat so 4 players cannot duplicate keys/items.", tag: "script" },
+          { id: "pol-3", text: "Playtest v1 in the dark with 4 friends: check pacing of 12-minute daily loop.", tag: "test" },
+          { id: "pol-4", text: "Monetization rule checked: Revive only, cheap, one per run, never sell safety from Mira, never show prompt mid-jumpscare.", tag: "core" }
+        ]
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   STATE & RENDERING
+   ============================================================ */
+const STORAGE_KEY = "her_dance_checklist_v1";
+let state = {}; // { [itemId]: boolean }
+let cloudRoomId = localStorage.getItem("her_dance_room") || "";
+let pollTimer = null;
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch (e) { state = {}; }
+
+  // Load from URL hash if present
+  if (location.hash.startsWith("#s=")) {
+    try {
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (decoded && typeof decoded === "object") {
+        state = decoded;
+        saveLocal(false);
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch (e) {}
+  }
+}
+
+function saveLocal(updateHash = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (updateHash) {
+    try {
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      history.replaceState(null, "", "#s=" + b64);
+    } catch (e) {}
+  }
+  updateProgressUI();
+}
+
+function isDone(id) { return !!state[id]; }
+
+function toggleItem(id, checked) {
+  if (checked) state[id] = true;
+  else delete state[id];
+  saveLocal();
+  renderChecklist();
+  if (cloudRoomId) pushCloud(true);
+}
+
+function countItems() {
+  let total = 0, done = 0;
+  CHECKLIST_DATA.forEach(sec => {
+    sec.groups.forEach(g => {
+      g.items.forEach(it => {
+        total++;
+        if (isDone(it.id)) done++;
+      });
+    });
+  });
+  return { total, done };
+}
+
+function updateProgressUI() {
+  const { total, done } = countItems();
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("overallPct").textContent = pct + "%";
+  document.getElementById("overallFill").style.width = pct + "%";
+}
+
+function renderChecklist() {
+  const root = document.getElementById("checklistRoot");
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filter = document.getElementById("filterSelect").value;
+
+  root.innerHTML = "";
+
+  CHECKLIST_DATA.forEach(sec => {
+    // Filter items
+    const filteredGroups = [];
+    let secTotal = 0, secDone = 0;
+
+    sec.groups.forEach(g => {
+      const matched = g.items.filter(it => {
+        const done = isDone(it.id);
+        if (filter === "todo" && done) return false;
+        if (filter === "done" && !done) return false;
+        if (search) {
+          const plain = (it.text + " " + g.name + " " + sec.title).toLowerCase().replace(/<[^>]+>/g, "");
+          if (!plain.includes(search)) return false;
+        }
+        return true;
+      });
+      if (matched.length > 0) filteredGroups.push({ name: g.name, items: matched });
+      g.items.forEach(it => {
+        secTotal++;
+        if (isDone(it.id)) secDone++;
+      });
+    });
+
+    if (filteredGroups.length === 0 && (search || filter !== "all")) return;
+
+    const secPct = secTotal ? Math.round((secDone / secTotal) * 100) : 0;
+
+    const sectionEl = document.createElement("section");
+    sectionEl.className = "section";
+    sectionEl.dataset.secId = sec.id;
+
+    sectionEl.innerHTML = `
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-glyph">${sec.glyph}</span>
+          <div>
+            <span class="section-title">${sec.title}</span>
+            <span class="section-sub">— ${sec.subtitle}</span>
+          </div>
+        </div>
+        <div class="section-progress">
+          <div class="mini-track"><div class="mini-fill" style="width:${secPct}%"></div></div>
+          <span class="section-count">${secDone}/${secTotal}</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="section-body"></div>
+    `;
+
+    const body = sectionEl.querySelector(".section-body");
+    filteredGroups.forEach(g => {
+      const grpEl = document.createElement("div");
+      grpEl.className = "subgroup";
+      grpEl.innerHTML = `<div class="subgroup-title">${g.name}</div>`;
+
+      g.items.forEach(it => {
+        const done = isDone(it.id);
+        const itemEl = document.createElement("label");
+        itemEl.className = "item" + (done ? " done" : "");
+        const tagHtml = it.tag ? `<span class="tag ${it.tag}">${it.tag}</span>` : "";
+        itemEl.innerHTML = `
+          <input type="checkbox" ${done ? "checked" : ""} data-id="${it.id}" />
+          <span class="item-text">${it.text}${tagHtml}</span>
+        `;
+        itemEl.querySelector("input").addEventListener("change", (e) => {
+          toggleItem(it.id, e.target.checked);
+        });
+        grpEl.appendChild(itemEl);
+      });
+
+      body.appendChild(grpEl);
+    });
+
+    sectionEl.querySelector(".section-header").addEventListener("click", (e) => {
+      if (e.target.closest("input,button,a")) return;
+      sectionEl.classList.toggle("collapsed");
+    });
+
+    root.appendChild(sectionEl);
+  });
+
+  updateProgressUI();
+}
+
+/* ============================================================
+   SYNC / CLOUD (JSONBlob free API)
+   ============================================================ */
+function setSyncStatus(msg) {
+  document.getElementById("syncStatus").textContent = msg;
+}
+
+async function createOrConnectCloud() {
+  let input = document.getElementById("liveRoomInput").value.trim();
+  try {
+    if (!input) {
+      setSyncStatus("Creating new live room...");
+      const res = await fetch("https://jsonblob.com/api/jsonBlob", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(state)
+      });
+      const loc = res.headers.get("Location") || res.headers.get("x-jsonblob") || "";
+      const id = loc.split("/").pop();
+      if (!id) throw new Error("No room ID returned");
+      input = id;
+    } else {
+      // Pull existing
+      const res = await fetch("https://jsonblob.com/api/jsonBlob/" + input);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          state = data;
+          saveLocal();
+          renderChecklist();
+        }
+      }
+    }
+    cloudRoomId = input;
+    localStorage.setItem("her_dance_room", cloudRoomId);
+    document.getElementById("liveRoomInput").value = cloudRoomId;
+    setSyncStatus("Connected! Live Room ID: " + cloudRoomId + " (auto-polling every 5s)");
+    startPolling();
+  } catch (err) {
+    setSyncStatus("Cloud unavailable (" + err.message + "). Use Shareable Link instead.");
+  }
+}
+
+async function pushCloud(silent = false) {
+  if (!cloudRoomId) return;
+  try {
+    const res = await fetch("https://jsonblob.com/api/jsonBlob/" + cloudRoomId, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(state)
+    });
+    if (!silent) setSyncStatus(res.ok ? "Pushed to room " + cloudRoomId : "Push failed");
+  } catch (e) {
+    if (!silent) setSyncStatus("Push failed: " + e.message);
+  }
+}
+
+async function pullCloud() {
+  if (!cloudRoomId) {
+    setSyncStatus("Connect to a room first.");
+    return;
+  }
+  try {
+    const res = await fetch("https://jsonblob.com/api/jsonBlob/" + cloudRoomId);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        state = data;
+        saveLocal();
+        renderChecklist();
+        setSyncStatus("Pulled latest state from room " + cloudRoomId);
+      }
+    }
+  } catch (e) {
+    setSyncStatus("Pull failed: " + e.message);
+  }
+}
+
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    if (!cloudRoomId) return;
+    try {
+      const res = await fetch("https://jsonblob.com/api/jsonBlob/" + cloudRoomId);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && JSON.stringify(data) !== JSON.stringify(state)) {
+          state = data;
+          saveLocal();
+          renderChecklist();
+          setSyncStatus("Synced update from friend! Room: " + cloudRoomId);
+        }
+      }
+    } catch (e) {}
+  }, 5000);
+}
+
+/* ============================================================
+   EVENTS & INIT
+   ============================================================ */
+document.getElementById("searchInput").addEventListener("input", renderChecklist);
+document.getElementById("filterSelect").addEventListener("change", renderChecklist);
+
+document.getElementById("btnExpand").addEventListener("click", () => {
+  const secs = document.querySelectorAll(".section");
+  const anyOpen = [...secs].some(s => !s.classList.contains("collapsed"));
+  secs.forEach(s => s.classList.toggle("collapsed", anyOpen));
+  document.getElementById("btnExpand").textContent = anyOpen ? "Expand All" : "Collapse All";
+});
+
+document.getElementById("btnSync").addEventListener("click", () => {
+  document.getElementById("syncModal").classList.add("open");
+  document.getElementById("liveRoomInput").value = cloudRoomId;
+});
+
+document.getElementById("btnCloseModal").addEventListener("click", () => {
+  document.getElementById("syncModal").classList.remove("open");
+});
+
+document.getElementById("btnCopyLink").addEventListener("click", () => {
+  saveLocal(true);
+  navigator.clipboard.writeText(location.href).then(() => {
+    setSyncStatus("Shareable link copied to clipboard!");
+  }).catch(() => {
+    setSyncStatus("Link is in your address bar: " + location.href);
+  });
+});
+
+document.getElementById("btnExportJson").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "her-dance-checklist-progress.json";
+  a.click();
+  setSyncStatus("Downloaded JSON backup.");
+});
+
+document.getElementById("btnLiveConnect").addEventListener("click", createOrConnectCloud);
+document.getElementById("btnPullCloud").addEventListener("click", pullCloud);
+document.getElementById("btnPushCloud").addEventListener("click", () => pushCloud(false));
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (!confirm("Reset all checkboxes? This cannot be undone.")) return;
+  state = {};
+  saveLocal();
+  renderChecklist();
+  if (cloudRoomId) pushCloud(false);
+  setSyncStatus("Checklist reset.");
+});
+
+loadLocal();
+renderChecklist();
+if (cloudRoomId) startPolling();
+</script>
+</body>
+</html>
